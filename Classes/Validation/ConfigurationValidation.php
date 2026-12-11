@@ -8,6 +8,7 @@ use TRAW\NotificationsFramework\Utility\AudienceUtility;
 use TRAW\NotificationsFramework\Utility\RecordUtility;
 use TRAW\NotificationsFramework\Utility\SettingsUtility;
 use TRAW\NotificationsFramework\Domain\Model\Configuration;
+use TRAW\NotificationsFramework\Utility\ValidationUtility;
 use TYPO3\CMS\Backend\Utility\BackendUtility;
 use TYPO3\CMS\Core\Cache\Backend\BackendInterface;
 use TYPO3\CMS\Core\Cache\Frontend\FrontendInterface;
@@ -72,7 +73,7 @@ class ConfigurationValidation
         $this->record = $this->convertRecordToValidatableArray($configuration);
         $valid = $this->executeValidation();
 
-        return $valid === 0 || ($valid === self::EMPTY_AUDIENCE_WARNING);
+        return $valid === 0 || ($valid === self::EMPTY_AUDIENCE_WARNING) || ($valid === self::SEL_CUSTOMAUDIENCE);
     }
 
     public static function getInterpretation(int $valid, string|bool $priority = false): int
