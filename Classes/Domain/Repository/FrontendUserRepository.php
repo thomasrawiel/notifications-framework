@@ -60,4 +60,20 @@ class FrontendUserRepository extends Repository
             ->execute()
             ->toArray();
     }
+
+    public function findByUsergroupIdAndPid(int $usergroupUid, int $pid = 0)
+    {
+        if ($usergroupUid > 0) {
+            $query = $this->createQuery();
+            $query->getQuerySettings()->setRespectStoragePage(false);
+            $query->matching(
+                $query->logicalAnd(
+                    $query->contains('usergroup', $usergroupUid),
+                    $query->equals('pid', $pid)
+                )
+            );
+            return $query->execute();
+        }
+        return null;
+    }
 }

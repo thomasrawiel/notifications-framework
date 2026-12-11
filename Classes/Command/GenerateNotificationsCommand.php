@@ -7,6 +7,7 @@ use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
+use TRAW\NotificationsFramework\Domain\Model\FrontendUser;
 use TRAW\NotificationsFramework\Domain\Repository\ConfigurationRepository;
 use TRAW\NotificationsFramework\Events\Data\NotificationAllowedForUserEvent;
 use TRAW\NotificationsFramework\Events\Data\NotificationProcessedForUserEvent;
@@ -62,6 +63,10 @@ final class GenerateNotificationsCommand extends Command
             }
 
             foreach ($users as $user) {
+                if(!($user instanceof FrontendUser)) {
+                    continue;
+                }
+
                 $event = $this->eventDispatcher->dispatch(new NotificationAllowedForUserEvent($notification, $user));
                 if ($event->isAllowed()) {
                     $this->notificationService->createReference($notification, $user, $configuration);
