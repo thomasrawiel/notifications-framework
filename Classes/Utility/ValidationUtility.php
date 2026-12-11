@@ -106,7 +106,7 @@ final readonly class ValidationUtility
                     ];
                 }
                 break;
-                case ConfigurationValidation::SEL_QUESTION:
+                case ConfigurationValidation::SEL_CUSTOMAUDIENCE:
 
                     $data = [
                         'icon' => 'actions-check',
