@@ -169,7 +169,7 @@ return [
                 'allowed' => 'common-image-types',
                 'overrideChildTca' => [
                     'types' => [
-                        \TYPO3\CMS\Core\Resource\File::FILETYPE_IMAGE => [
+                        \TYPO3\CMS\Core\Resource\FileType::IMAGE->value => [
                             'showitem' => '
                                 alternative,crop,
                                 --palette--;;filePalette',

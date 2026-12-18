@@ -50,7 +50,7 @@ return [
         ],
         'record' => [
             'label' => 'Connected record',
-            'showitem' => 'record',
+            'showitem' => '',
         ],
         'language' => [
             'showitem' => 'sys_language_uid,l10n_parent',
@@ -289,22 +289,6 @@ return [
                 ],
             ],
             'displayCond' => 'FIELD:type:IN:' . $typesWithCustomMessageList,
-        ],
-        'record' => [
-            'exclude' => true,
-            'label' => $LLL . 'configuration.record',
-            'description' => $LLL . 'configuration.record.description',
-            'config' => [
-                'type' => 'group',
-                'allowed' => $settingsUtility->getAllowedTablesList(),
-                'minitems' => 1,
-                'maxitems' => 1,
-                'size' => 1,
-                'behaviour' => [
-                    'allowLanguageSynchronization' => true,
-                ],
-            ],
-            'displayCond' => 'FIELD:type:IN:' . $typesWithRecordFieldList,
         ],
         'url' => [
             'exclude' => true,

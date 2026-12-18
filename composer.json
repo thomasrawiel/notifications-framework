@@ -10,10 +10,10 @@
 	],
 	"require": {
 		"php": "^8.3",
-		"typo3/cms-core": "^12 || ^13 || ^14",
-		"typo3/cms-frontend": "^12 || ^13 || ^14",
+		"typo3/cms-core": "^13 || ^14",
+		"typo3/cms-frontend": "^13 || ^14",
 		"sourcebroker/t3api": "^5.0 || dev-main",
-		"reelworx/t3-fakefrontend": "^3 || ^4 || ^5"
+		"reelworx/t3-fakefrontend": "^4 || ^5"
 	},
 	"license": "GPL-3.0-or-later",
 	"autoload": {
