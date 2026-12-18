@@ -3,9 +3,8 @@ declare(strict_types=1);
 
 namespace TRAW\NotificationsFramework\ViewHelpers;
 
-use FluidTYPO3\Vhs\Core\ViewHelper\AbstractViewHelper;
+use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 use TRAW\NotificationsFramework\Utility\ValidationUtility;
-use TRAW\NotificationsFramework\Validation\ConfigurationValidation;
 use TYPO3\CMS\Core\Imaging\Icon;
 
 class ValidIconViewHelper extends AbstractViewHelper

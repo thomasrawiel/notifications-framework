@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace TRAW\NotificationsFramework\ViewHelpers;
 
-use FluidTYPO3\Vhs\Core\ViewHelper\AbstractViewHelper;
 use TRAW\NotificationsFramework\Utility\RecordIconOverlayUtility;
 use TYPO3\CMS\Core\Imaging\Icon;
 use TYPO3\CMS\Core\Imaging\IconFactory;
+use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
 class StatusIconViewHelper extends AbstractViewHelper
 {

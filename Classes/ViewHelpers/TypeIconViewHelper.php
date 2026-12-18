@@ -3,11 +3,8 @@ declare(strict_types=1);
 
 namespace TRAW\NotificationsFramework\ViewHelpers;
 
-use FluidTYPO3\Vhs\Core\ViewHelper\AbstractViewHelper;
+use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 use TRAW\NotificationsFramework\Domain\Model\Configuration;
-use TRAW\NotificationsFramework\Utility\RecordIconOverlayUtility;
-use TYPO3\CMS\Core\Imaging\Icon;
-use TYPO3\CMS\Core\Imaging\IconFactory;
 
 class TypeIconViewHelper extends AbstractViewHelper
 {
