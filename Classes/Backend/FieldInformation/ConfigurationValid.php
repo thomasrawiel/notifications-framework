@@ -4,18 +4,11 @@ declare(strict_types=1);
 namespace TRAW\NotificationsFramework\Backend\FieldInformation;
 
 use TRAW\NotificationsFramework\Domain\Model\Configuration;
-use TRAW\NotificationsFramework\Domain\Model\Type;
-use TRAW\NotificationsFramework\Utility\AudienceUtility;
-use TRAW\NotificationsFramework\Utility\RecordUtility;
 use TRAW\NotificationsFramework\Utility\SettingsUtility;
 use TRAW\NotificationsFramework\Utility\ValidationUtility;
 use TRAW\NotificationsFramework\Validation\ConfigurationValidation;
-use TYPO3\CMS\Backend\Form\Element\AbstractFormElement;
 use TYPO3\CMS\Backend\Form\NodeFactory;
-use TYPO3\CMS\Backend\Utility\BackendUtility;
-use TYPO3\CMS\Core\Imaging\Icon;
-use TYPO3\CMS\Core\Imaging\IconFactory;
-use TYPO3\CMS\Core\Imaging\IconRegistry;
+use TYPO3\CMS\Core\Imaging\IconSize;
 use TYPO3\CMS\Core\Page\JavaScriptModuleInstruction;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
@@ -84,7 +77,7 @@ final class ConfigurationValid extends AbstractCustomNode
         $validationHtml[] = $this->getValidationTextRecord($valid);
         $validationHtml[] = $this->getValidationTextAudience($valid);
 
-        $validationHtml[] = $this->validationUtility->getAction(-99, $this->data['databaseRow'], true, false, Icon::SIZE_SMALL);
+        $validationHtml[] = $this->validationUtility->getAction(-99, $this->data['databaseRow'], true, false, IconSize::SMALL);
 
         $result['javaScriptModules'][] = JavaScriptModuleInstruction::create(
             '@traw/notifications-framework/Configuration.js',
@@ -163,7 +156,7 @@ final class ConfigurationValid extends AbstractCustomNode
         $validation = ConfigurationValidation::getInterpretation($valid, 'record');
 
         return ($validation === ConfigurationValidation::WRONG_PID)
-            ? $this->errorMsg(self::langFile_backend . ':valid.storage', self::langFile_backend . ':valid.storage.desc', '<a href="#" class="btn btn-default js-notification-configuration-ajax" data-field="pid" data-value="' . $this->settingsUtility->getNotificationStorage()[0] . '"  data-uid="' . $configurationUid . '">' . $this->iconFactory->getIcon('apps-pagetree-drag-move-into', Icon::SIZE_MEDIUM)->render() . ' Move this configuration to page <strong>' . $this->settingsUtility->getNotificationStorage()[0] . '</strong></a>')
+            ? $this->errorMsg(self::langFile_backend . ':valid.storage', self::langFile_backend . ':valid.storage.desc', '<a href="#" class="btn btn-default js-notification-configuration-ajax" data-field="pid" data-value="' . $this->settingsUtility->getNotificationStorage()[0] . '"  data-uid="' . $configurationUid . '">' . $this->iconFactory->getIcon('apps-pagetree-drag-move-into')->render() . ' Move this configuration to page <strong>' . $this->settingsUtility->getNotificationStorage()[0] . '</strong></a>')
             : '';
     }
 

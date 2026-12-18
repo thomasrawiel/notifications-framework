@@ -69,11 +69,6 @@ class Notification extends AbstractEntity
     protected int $tstamp = 0;
 
     /**
-     * @var int|null
-     */
-    protected $pid = 0;
-
-    /**
      * @param Configuration $configuration
      */
     public function __construct(
@@ -119,24 +114,6 @@ class Notification extends AbstractEntity
     public function setTitle(string $title): void
     {
         $this->title = $title;
-    }
-
-    /**
-     * @return int|null
-     */
-    public function getPid(): ?int
-    {
-        return $this->pid;
-    }
-
-    /**
-     * @param int|null $pid
-     *
-     * @return void
-     */
-    public function setPid(?int $pid): void
-    {
-        $this->pid = $pid;
     }
 
     /**

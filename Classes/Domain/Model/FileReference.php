@@ -9,7 +9,6 @@
 
 namespace TRAW\NotificationsFramework\Domain\Model;
 
-use In2code\Powermail\Domain\Factory\FileFactory;
 use TYPO3\CMS\Core\Resource\FileInterface;
 use TYPO3\CMS\Core\Resource\ResourceFactory;
 use TYPO3\CMS\Core\Utility\ArrayUtility;
@@ -42,13 +41,6 @@ class FileReference extends \TYPO3\CMS\Extbase\Domain\Model\FileReference
      * @var array
      */
     protected $mergedProperties = [];
-
-    /**
-     * Obsolete when foreign_selector is supported by ExtBase persistence layer
-     *
-     * @var int
-     */
-    protected $uidLocal = 0;
 
     /**
      * @var string

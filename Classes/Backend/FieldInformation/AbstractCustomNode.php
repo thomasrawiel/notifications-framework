@@ -6,21 +6,19 @@ namespace TRAW\NotificationsFramework\Backend\FieldInformation;
 use TRAW\NotificationsFramework\Utility\LanguageUtility;
 use TYPO3\CMS\Backend\Form\Element\AbstractFormElement;
 use TYPO3\CMS\Backend\Form\NodeFactory;
-use TYPO3\CMS\Core\Imaging\Icon;
 use TYPO3\CMS\Core\Imaging\IconFactory;
-use TYPO3\CMS\Core\Localization\LanguageService;
+use TYPO3\CMS\Core\Imaging\IconSize;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 abstract class AbstractCustomNode extends AbstractFormElement
 {
-    protected $iconFactory;
+    protected IconFactory $iconFactory;
 
     protected const string langFile_tca = 'LLL:EXT:notifications_framework/Resources/Private/Language/locallang_tca.xlf';
     protected const string langFile_backend = 'LLL:EXT:notifications_framework/Resources/Private/Language/locallang_backend.xlf';
 
     public function __construct(?NodeFactory $nodeFactory = null, array $data = [])
     {
-        parent::__construct($nodeFactory, $data);
         if (empty($this->iconFactory)) {
             $this->iconFactory = GeneralUtility::makeInstance(IconFactory::class);
         }
@@ -44,21 +42,21 @@ abstract class AbstractCustomNode extends AbstractFormElement
 
     protected function getCalloutIcon(string $type = '', string $action = ''): string
     {
-        $icon = $this->iconFactory->getIcon('actions-info', Icon::SIZE_SMALL);
+        $icon = $this->iconFactory->getIcon('actions-info', IconSize::SMALL);
 
         $this->iconFactory = GeneralUtility::makeInstance(IconFactory::class);
-        $icon = $this->iconFactory->getIcon('actions-info', Icon::SIZE_SMALL);
+        $icon = $this->iconFactory->getIcon('actions-info', IconSize::SMALL);
 
         if ($type === 'danger') {
-            $icon = $this->iconFactory->getIcon('actions-exclamation', Icon::SIZE_SMALL);
+            $icon = $this->iconFactory->getIcon('actions-exclamation', IconSize::SMALL);
         }
 
         if ($type === 'success') {
-            $icon = $this->iconFactory->getIcon('actions-check', Icon::SIZE_SMALL);
+            $icon = $this->iconFactory->getIcon('actions-check', IconSize::SMALL);
         }
 
         if ($action !== '') {
-            $icon = $this->iconFactory->getIcon('actions-question', Icon::SIZE_SMALL);
+            $icon = $this->iconFactory->getIcon('actions-question', IconSize::SMALL);
         }
 
         return $icon->render();

@@ -5,9 +5,8 @@ namespace TRAW\NotificationsFramework\Utility;
 
 use TRAW\NotificationsFramework\Domain\Model\Configuration;
 use TRAW\NotificationsFramework\Validation\ConfigurationValidation;
-use TYPO3\CMS\Core\Imaging\Icon;
 use TYPO3\CMS\Core\Imaging\IconFactory;
-use TYPO3\CMS\Core\Localization\LanguageService;
+use TYPO3\CMS\Core\Imaging\IconSize;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 final readonly class ValidationUtility
@@ -19,7 +18,7 @@ final readonly class ValidationUtility
         $this->iconFactory = GeneralUtility::makeInstance(IconFactory::class);
     }
 
-    public function getAction(int $valid, array $configuration = [], $linkAction = true, string|bool $priority = false, $iconSize = Icon::SIZE_MEDIUM): string
+    public function getAction(int $valid, array $configuration = [], $linkAction = true, string|bool $priority = false, IconSize $iconSize = IconSize::MEDIUM): string
     {
         if ($valid === -99) {
             return $this->getActionMarkup(['action' => 'clearCache', 'icon' => 'actions-refresh', 'uid' => $configuration['uid'],], $linkAction, $iconSize);
@@ -138,7 +137,7 @@ final readonly class ValidationUtility
         }
     }
 
-    private function getIconMarkup(string $iconIdentifier, string $iconSize, string $title = ''): string
+    private function getIconMarkup(string $iconIdentifier, IconSize $iconSize, string $title = ''): string
     {
         if ($iconIdentifier === '') {
             return '';
@@ -151,7 +150,7 @@ final readonly class ValidationUtility
         return $icon->render();
     }
 
-    private function getActionMarkup(array $data, bool $linkAction, string $iconSize): string
+    private function getActionMarkup(array $data, bool $linkAction, IconSize $iconSize): string
     {
         $actionLabel = $this->translate('action.' . ($data['action'] ?? ''));
         $iconMarkup = $this->getIconMarkup($data['icon'] ?? '', $iconSize, $actionLabel);

@@ -3,10 +3,9 @@ declare(strict_types=1);
 
 namespace TRAW\NotificationsFramework\ViewHelpers;
 
-use FluidTYPO3\Vhs\Core\ViewHelper\AbstractViewHelper;
+use TYPO3\CMS\Core\Imaging\IconSize;
+use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 use TRAW\NotificationsFramework\Utility\ValidationUtility;
-use TRAW\NotificationsFramework\Validation\ConfigurationValidation;
-use TYPO3\CMS\Core\Imaging\Icon;
 
 class ValidIconViewHelper extends AbstractViewHelper
 {
@@ -14,7 +13,7 @@ class ValidIconViewHelper extends AbstractViewHelper
     {
     }
 
-    public function initializeArguments()
+    public function initializeArguments(): void
     {
         $this->registerArgument('value', 'int', 'Integer value returned by Validation', true, 0);
         $this->registerArgument('configuration', 'array', 'The configuration', true);
@@ -25,6 +24,6 @@ class ValidIconViewHelper extends AbstractViewHelper
         $valid = $this->arguments['value'];
         $configuration = $this->arguments['configuration'];
 
-        return $this->validationUtility->getAction($valid, $configuration, false, false, Icon::SIZE_SMALL);
+        return $this->validationUtility->getAction($valid, $configuration, false, false, IconSize::SMALL);
     }
 }

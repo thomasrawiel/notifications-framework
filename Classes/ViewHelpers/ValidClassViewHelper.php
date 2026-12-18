@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 namespace TRAW\NotificationsFramework\ViewHelpers;
 
-use FluidTYPO3\Vhs\Core\ViewHelper\AbstractViewHelper;
+use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 use TRAW\NotificationsFramework\Utility\ValidationUtility;
 
 class ValidClassViewHelper extends AbstractViewHelper
 {
     public function __construct(private readonly ValidationUtility $validationUtility){}
 
-    public function initializeArguments()
+    public function initializeArguments(): void
     {
         $this->registerArgument('value', 'int', 'Returns the css class equivalent to a validation value', true, 0);
         $this->registerArgument('configuration', 'array', 'The configuration', true);
